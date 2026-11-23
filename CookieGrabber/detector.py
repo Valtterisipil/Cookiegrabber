@@ -1,9 +1,4 @@
-"""
-detector.py - finds cookies in the wrist camera image.
 
-This file only does vision: open camera -> grab a frame -> run YOLO -> return boxes.
-It knows nothing about the arm. Later, the arm code will import CookieDetector from here.
-"""
 
 from dataclasses import dataclass
 
@@ -15,11 +10,11 @@ from ultralytics import YOLO
 class Detection:
     """One cookie the model found. Coordinates are pixels, (0, 0) is the top-left corner."""
 
-    x1: float  # left edge
-    y1: float  # top edge
-    x2: float  # right edge
-    y2: float  # bottom edge
-    confidence: float  # 0..1, how sure the model is
+    x1: float
+    y1: float
+    x2: float
+    y2: float
+    confidence: float  
 
     @property
     def center(self) -> tuple[float, float]:
@@ -35,9 +30,7 @@ class Detection:
 
     @property
     def size(self) -> float:
-        """The larger side of the box. A round cookie seen at an angle looks like an oval,
-        but its longest side still matches the real diameter, so this is what we use
-        later for the distance estimate."""
+       
         return max(self.width, self.height)
 
     def touches_edge(self, frame_w: int, frame_h: int, margin: int = 5) -> bool:
