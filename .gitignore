@@ -1,0 +1,9 @@
+data/
+outputs/
+runs/
+Dataset/
+weights/
+*.pt
+*.safetensors
+*.mp4
+__pycache__/
