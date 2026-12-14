@@ -44,6 +44,25 @@ MAX_LEAD = 4.5
 def clamp(actual, target):
     return max(min(target, actual + MAX_LEAD), actual - MAX_LEAD)
 
+def move_to_feed(robot):
+    while True:
+        start_time = time.time()
+        obs = robot.get_observation()
+        action = FEED_POSE.copy()
+        action["shoulder_pan.pos"] = clamp(obs["shoulder_pan.pos"], FEED_POSE["shoulder_pan.pos"])
+        action["shoulder_lift.pos"] = clamp(obs["shoulder_lift.pos"], FEED_POSE["shoulder_lift.pos"])
+        action["elbow_flex.pos"] = clamp(obs["elbow_flex.pos"], FEED_POSE["elbow_flex.pos"])
+        action["wrist_roll.pos"] = clamp(obs["wrist_roll.pos"], FEED_POSE["wrist_roll.pos"])
+        action["wrist_flex.pos"] = clamp(obs["wrist_flex.pos"], FEED_POSE["wrist_flex.pos"])
+        action["gripper.pos"] = clamp(obs["gripper.pos"], FEED_POSE["gripper.pos"])
+        robot.send_action(action)
+        time.sleep(1/30)
+        if all(abs(obs[key] - FEED_POSE[key]) < 3.0 for key in FEED_POSE):
+            break
+        if time.time() - start_time > 10:
+            print("Failed to move to feed position within 10 seconds.")
+            break
+
 def move_to_home(robot):
     while True:
         start_time = time.time()
