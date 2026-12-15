@@ -59,8 +59,8 @@ Things that didn't work at first, and why:
 Notes
 
 The model is trained for one fixed setup. All the training was done, starting from the same home pose which makes the AI a bit unreliable if that changes.
-The AI was also trained with a ps5 controller controlling the arm which makes the overall model a bit shaky. With better equipment and more training (~500 grabs maybe), the model cou-
--ld be a lot smoother and faster. It could be made so that the home and feed can be set using a button in the future but with the current limits, but it was dropped for this version.
+The AI was also trained with a ps5 controller controlling the arm which makes the overall model a bit shaky. With better equipment and more training (~500 grabs maybe), the model could 
+be a lot smoother and faster. It could be made so that the home and feed can be set using a button in the future but with the current limits, but it was dropped for this version.
 
 Results
 
